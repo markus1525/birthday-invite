@@ -1,62 +1,98 @@
-# Birthday Invite: Level 7
+<div align="center">
 
-A live, real-time invite site for a three-person birthday sleepover. Guests RSVP, sign each other's birthday cards, chat, queue karaoke songs, find their way in and chip in for the night, all from one link.
+# Level 7 · Birthday Invite
 
-**Live:** [birthday-party-19e3c.web.app](https://birthday-party-19e3c.web.app/)
+**A real-time invite site for a three-person birthday night.**<br>
+RSVP, birthday cards, live chat and a 3D chip-in, all from one link.
 
-<p>
-  <img src="docs/mobile.png" alt="Mobile hero: the three birthday people standing in a row, with a name switcher" width="260">
-  &nbsp;
-  <img src="docs/desktop.png" alt="Desktop: the party pass sheet asking for a name and an RSVP answer" width="560">
-</p>
+[**View live site →**](https://birthday-party-19e3c.web.app/)
 
-Plain HTML, CSS and JavaScript with no framework and no build step, backed by Firebase Realtime Database and Firebase Hosting. About 3,200 lines in total.
+![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black)
+![Firebase](https://img.shields.io/badge/Firebase-Realtime_DB_+_Hosting-FFCA28?logo=firebase&logoColor=black)
+![three.js](https://img.shields.io/badge/three.js-r169-000000?logo=threedotjs&logoColor=white)
+![No build step](https://img.shields.io/badge/build_step-none-lightgrey)
+
+<br>
+
+<img src="docs/showcase.jpg" alt="The invite on desktop and mobile: the three birthday people standing in a row under the headline Three birthdays on Level 7" width="100%">
+
+</div>
+
+<br>
+
+## Inside the site
+
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <img src="docs/feature-pass.jpg" alt="Party pass: a printed-ticket RSVP card next to the RSVP form">
+      <p><b>Party pass</b><br>RSVP that stamps a ticket and updates the guest list live for everyone.</p>
+    </td>
+    <td width="33%" valign="top">
+      <img src="docs/feature-chipin.jpg" alt="Chip in: a 3D payment card circled by banknotes and coins, next to a receipt">
+      <p><b>Chip in</b><br>A three.js scene of notes and coins circling the payment QR, plus a receipt-style breakdown.</p>
+    </td>
+    <td width="33%" valign="top">
+      <img src="docs/feature-gettingin.jpg" alt="Getting in: a card with the address, route, parking and a masked door code">
+      <p><b>Getting in</b><br>Address, route, parking and wifi. The door code unlocks only after a guest RSVPs.</p>
+    </td>
+  </tr>
+</table>
 
 ## Features
 
-- **Birthday cards.** A lineup of the three birthday people as cut-outs. Pick one to open their card and leave a wish.
-- **Party pass (RSVP).** Guests answer Going, Maybe or Can't make it and get a stamped ticket. The guest count updates live for everyone, and guests can add the night to Google Calendar or download an `.ics` file.
-- **Live board.** Host announcements, every wish and a pinned message, all streamed in real time.
-- **Chat.** A floating chat panel with replies, emoji reactions, custom 3D stickers, typing indicators and a karaoke song queue.
-- **Getting in.** Address, route, parking fees, door code and wifi in one card. The door code and wifi stay hidden until the guest has saved a party pass.
-- **Chip in.** A three.js scene where notes and coins circle a payment QR card that turns toward you.
-- **Host mode.** Hosts unlock posting, pinning and a payment tracker with a host key.
-- **Offline and notifications.** A service worker caches the app shell, and guests can opt in to notifications for host updates, wishes and @mentions while the page is open.
+| | |
+|---|---|
+| **Birthday cards** | A cut-out lineup of the three birthday people. Pick one to open their card and leave a wish. |
+| **Party pass** | Going, Maybe or Can't make it, with a stamped ticket and Google Calendar or `.ics` export. |
+| **Live board** | Host announcements, every wish and a pinned message, streamed in real time. |
+| **Chat** | Floating panel with replies, emoji reactions, custom 3D stickers, typing indicators and a karaoke queue. |
+| **Getting in** | Everything needed to arrive, with the door code and wifi gated behind an RSVP. |
+| **Chip in** | Interactive three.js payment card with a receipt and a "paid" tick on the guest's pass. |
+| **Host mode** | A host key unlocks posting, pinning and a payment tracker. |
+| **Works offline** | A service worker caches the app, and guests can opt in to notifications for updates and @mentions. |
 
 ## How it works
 
-**No accounts, still locked down.** Guests never sign in. The database rules (`database.rules.json`, 56 validators) use same-write proofs instead:
+**No sign-in, still locked down.** Guests never make an account. The database rules ([`database.rules.json`](database.rules.json), 56 validators) check proofs sent in the same write instead:
 
-- To edit their RSVP, a guest's write must include a matching `rsvpKeys/$id` entry with a fresh server timestamp.
-- Host actions must carry a `hostAuth` entry matching a key stored in an unreadable `_host` node.
+- A guest can only edit their own RSVP: the write must include a matching `rsvpKeys/$id` entry with a fresh server timestamp.
+- Host actions must carry a `hostAuth` entry that matches a key stored in a node nobody can read.
 - Every field is type- and length-checked, so the open database can't be filled with junk.
 
-**Security headers.** Firebase Hosting sends a strict Content-Security-Policy, `nosniff`, a referrer policy and a permissions policy that turns off camera, microphone and location.
+**Hardened hosting.** A strict Content-Security-Policy, `nosniff`, a referrer policy, and camera, microphone and location turned off.
 
-**Performance.** Fonts (Inter Tight and Instrument Serif), three.js and every image are self-hosted. Photos are responsive WebP with `srcset`, and the hero image is preloaded.
+**Fast.** Fonts, three.js and every image are self-hosted. Photos are responsive WebP with `srcset`, and the hero image is preloaded.
+
+## Tech stack
+
+- HTML, CSS and vanilla JavaScript (about 3,200 lines, no framework)
+- Firebase Realtime Database and Firebase Hosting
+- three.js for the chip-in scene
+- Inter Tight and Instrument Serif, self-hosted
 
 ## Project structure
 
 ```
 public/
-  index.html                 markup for every section
-  style.css                  the "studio lookbook" theme: grey paper, dashed pills
-  app.js                     Firebase wiring, RSVP, cards, chat, host mode, countdown
-  cash.js                    three.js chip-in scene
-  sw.js                      service worker (offline shell, notifications)
-  level7-birthday.ics        calendar invite
-  img/  fonts/  vendor/      self-hosted assets
-database.rules.json          Realtime Database security rules
-firebase.json                hosting config and security headers
+├── index.html            every section's markup
+├── style.css             "studio lookbook" theme: grey paper, dashed pills
+├── app.js                Firebase wiring, RSVP, cards, chat, host mode
+├── cash.js               three.js chip-in scene
+├── sw.js                 service worker (offline, notifications)
+├── level7-birthday.ics   calendar invite
+└── img/ fonts/ vendor/   self-hosted assets
+database.rules.json       Realtime Database security rules
+firebase.json             hosting config and security headers
 ```
 
-## Run it locally
+## Run locally
 
 ```bash
 python3 -m http.server 5510 --directory public
 ```
 
-Then open <http://localhost:5510>. To test without writing to the live database, add `?emu` to the URL and start the emulator:
+Open <http://localhost:5510>. To test without touching live data, start the database emulator and add `?emu` to the URL:
 
 ```bash
 firebase emulators:start --only database
@@ -64,18 +100,14 @@ firebase emulators:start --only database
 
 ## Reuse it for your own event
 
-1. Create a Firebase project with a Realtime Database, then put your config in `firebaseConfig` at the top of `public/app.js`.
-2. Update `.firebaserc` with your project ID.
-3. Edit the event details in `public/index.html` and `public/level7-birthday.ics`.
-4. Replace the photos in `public/img/` and the placeholder `img/qr-kyle-duitnow.*` with your own payment QR.
-5. Set a host key at `_host/key` in the database, then deploy:
+1. Create a Firebase project with a Realtime Database. Put its config in `firebaseConfig` at the top of `public/app.js`, and its ID in `.firebaserc`.
+2. Edit the event details in `public/index.html` and `public/level7-birthday.ics`.
+3. Swap the photos in `public/img/`, and replace the placeholder `qr-kyle-duitnow.*` with your own payment QR.
+4. Set a host key at `_host/key` in the database, then run `firebase deploy`.
 
-```bash
-firebase deploy
-```
+> [!TIP]
+> On every deploy, bump the `?v=` numbers in `index.html` and the `CACHE` name in `sw.js`, or returning visitors keep the old files.
 
-After each deploy, bump the `?v=` numbers in `index.html` and the `CACHE` name in `sw.js`, or returning visitors will keep the old files.
+---
 
-## Notes
-
-The wifi details and the payment QR in this repo are placeholders, and the door code lives only in the database. The real values were shared with guests on the live site for the event.
+<sub>The wifi details and payment QR in this repo are placeholders, and the door code lives only in the database. The real ones were shared with guests on the live site for the event.</sub>
