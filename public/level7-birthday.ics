@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Level 7//Birthday invite//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:level7-birthday-20261130@birthday-party-19e3c.web.app
+DTSTAMP:20261129T000000Z
+SEQUENCE:3
+DTSTART:20261130T070000Z
+DTEND:20261201T033000Z
+SUMMARY:Kyle\, Thu Htet and Seint’s birthday on Level 7
+LOCATION:No. B-7-7\, 7th Floor\, Block B\, Setia Walk\, 13A Persiaran Wawasan\, Pusat Bandar Puchong\, 47160 Puchong\, Selangor
+DESCRIPTION:Overnight at 7 Universe. Block B (blue)\, lift B-7/8 to Level 7\, unit B-7-7. Check-in from 3 PM\, checkout by 11:30 AM. Chip in RM20 with the QR on the site. https://birthday-party-19e3c.web.app/
+URL:https://birthday-party-19e3c.web.app/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Level 7 birthday is tomorrow
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Level 7 birthday starts in 2 hours
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

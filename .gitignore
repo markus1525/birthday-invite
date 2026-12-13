@@ -1,0 +1,19 @@
+# private: host key, real wifi, real payment QR
+private/
+host-key.txt
+
+# event-only share cards (door code, address) and raw photo sources
+share/
+BD persons/
+references/
+
+# tool output and local state
+.firebase/
+.archify/
+.impeccable/
+.taste-skill/
+reports/
+.claude/
+.vscode/
+*.log
+.DS_Store

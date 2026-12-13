@@ -1,0 +1,231 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "_host": {
+      ".read": false,
+      ".write": false
+    },
+    "archive": {
+      ".read": false,
+      ".write": false
+    },
+    "hostAuth": {
+      ".read": false,
+      ".write": "newData.child('k').val() === root.child('_host/key').val() && newData.child('t').val() === now",
+      "k": {
+        ".validate": "newData.isString()"
+      },
+      "t": {
+        ".validate": "newData.isNumber()"
+      },
+      "$other": {
+        ".validate": false
+      }
+    },
+    "rsvpKeys": {
+      ".read": false,
+      "$id": {
+        ".write": "newData.child('t').val() === now && newData.child('s').isString() && newData.child('s').val().length >= 16 && newData.child('s').val().length <= 64 && (!data.exists() || data.child('s').val() === newData.child('s').val())",
+        ".validate": "$id.matches(/^g_[a-z0-9]{8,24}$/)",
+        "s": {
+          ".validate": true
+        },
+        "t": {
+          ".validate": true
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "rsvps": {
+      ".read": true,
+      "$id": {
+        ".write": "newData.parent().parent().child('rsvpKeys').child($id).child('t').val() === now || newData.parent().parent().child('hostAuth/t').val() === now",
+        ".validate": "$id.matches(/^g_[a-z0-9]{8,24}$/) && newData.hasChildren(['name', 'status', 't'])",
+        "name": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 30"
+        },
+        "status": {
+          ".validate": "newData.isString() && newData.val().matches(/^(going|maybe|no)$/)"
+        },
+        "note": {
+          ".validate": "newData.isString() && newData.val().length <= 120"
+        },
+        "paid": {
+          ".validate": "newData.isBoolean()"
+        },
+        "t": {
+          ".validate": "newData.val() === now"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "announcements": {
+      ".read": true,
+      "$id": {
+        ".write": "newData.parent().parent().child('hostAuth/t').val() === now",
+        ".validate": "$id.matches(/^[A-Za-z0-9_-]{1,40}$/) && newData.hasChildren(['name', 'text', 't'])",
+        "name": {
+          ".validate": "newData.isString() && newData.val().length <= 30"
+        },
+        "text": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 300"
+        },
+        "by": {
+          ".validate": "newData.isString() && newData.val().length <= 40"
+        },
+        "t": {
+          ".validate": "newData.val() === now"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "wishes": {
+      ".read": true,
+      "$id": {
+        ".write": "(!data.exists() && newData.exists()) || (!newData.exists() && newData.parent().parent().child('hostAuth/t').val() === now)",
+        ".validate": "$id.matches(/^[A-Za-z0-9_-]{1,40}$/) && newData.hasChildren(['name', 'text', 't'])",
+        "name": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 30"
+        },
+        "text": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 200"
+        },
+        "to": {
+          ".validate": "newData.isString() && newData.val().matches(/^(all|kyle|thuhtet|seint)$/)"
+        },
+        "by": {
+          ".validate": "newData.isString() && newData.val().length <= 40"
+        },
+        "t": {
+          ".validate": "newData.val() === now"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "chat": {
+      ".read": true,
+      "$id": {
+        ".write": "(!data.exists() && newData.exists()) || (!newData.exists() && newData.parent().parent().child('hostAuth/t').val() === now)",
+        ".validate": "$id.matches(/^[A-Za-z0-9_-]{1,40}$/) && newData.hasChildren(['name', 't']) && (newData.hasChild('text') || newData.hasChild('st'))",
+        "name": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 30"
+        },
+        "text": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 300"
+        },
+        "st": {
+          ".validate": "newData.isString() && newData.val().matches(/^(cake|encore|paid|seven|cheers|omw)$/)"
+        },
+        "re": {
+          ".validate": "newData.hasChildren(['k', 'n', 'x'])",
+          "k": {
+            ".validate": "newData.isString() && newData.val().matches(/^[A-Za-z0-9_-]{1,40}$/)"
+          },
+          "n": {
+            ".validate": "newData.isString() && newData.val().length <= 30"
+          },
+          "x": {
+            ".validate": "newData.isString() && newData.val().length <= 80"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "by": {
+          ".validate": "newData.isString() && newData.val().length <= 40"
+        },
+        "t": {
+          ".validate": "newData.val() === now"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "songs": {
+      ".read": true,
+      "$id": {
+        ".write": "(!data.exists() && newData.exists()) || (!newData.exists() && newData.parent().parent().child('hostAuth/t').val() === now)",
+        ".validate": "$id.matches(/^[A-Za-z0-9_-]{1,40}$/) && newData.hasChildren(['name', 'text', 't'])",
+        "name": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 30"
+        },
+        "text": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 120"
+        },
+        "by": {
+          ".validate": "newData.isString() && newData.val().length <= 40"
+        },
+        "t": {
+          ".validate": "newData.val() === now"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "info": {
+      ".read": true,
+      "door": {
+        ".write": "newData.parent().parent().child('hostAuth/t').val() === now",
+        ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
+      },
+      "pin": {
+        ".write": "newData.parent().parent().child('hostAuth/t').val() === now",
+        ".validate": "newData.hasChildren(['k', 'name', 'text'])",
+        "k": {
+          ".validate": "newData.isString() && newData.val().matches(/^[A-Za-z0-9_-]{1,40}$/)"
+        },
+        "name": {
+          ".validate": "newData.isString() && newData.val().length <= 30"
+        },
+        "text": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 300"
+        },
+        "$other": {
+          ".validate": false
+        }
+      },
+      "$other": {
+        ".write": false
+      }
+    },
+    "reactions": {
+      ".read": true,
+      "$msg": {
+        ".write": "!newData.exists() && newData.parent().parent().child('hostAuth/t').val() === now",
+        "$e": {
+          "$id": {
+            ".write": "$e.matches(/^(cake|party|fire|lol|heart|clap)$/) && newData.parent().parent().parent().parent().child('rsvpKeys').child($id).child('t').val() === now",
+            ".validate": "newData.val() === true && $id.matches(/^g_[a-z0-9]{8,24}$/) && $msg.matches(/^[A-Za-z0-9_-]{1,40}$/) && newData.parent().parent().parent().parent().child('chat').child($msg).exists()"
+          }
+        }
+      }
+    },
+    "typing": {
+      ".read": true,
+      "$id": {
+        ".write": "$id.matches(/^g_[a-z0-9]{8,24}$/)",
+        ".validate": "newData.hasChildren(['n', 't'])",
+        "n": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 30"
+        },
+        "t": {
+          ".validate": "newData.val() === now"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}
