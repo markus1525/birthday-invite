@@ -25,24 +25,26 @@ RSVP, birthday cards, live chat and a 3D chip-in, all from one link.
 
 <table>
   <tr>
-    <td width="33%" valign="top">
+    <td width="50%" valign="top">
       <img src="docs/feature-pass.jpg" alt="Party pass: a printed-ticket RSVP card next to the RSVP form">
       <p><b>Party pass</b><br>RSVP that stamps a ticket and updates the guest list live for everyone.</p>
     </td>
-    <td width="33%" valign="top">
-      <img src="docs/feature-chipin.jpg" alt="Chip in: a 3D payment card circled by banknotes and coins, next to a receipt">
-      <p><b>Chip in</b><br>A three.js scene of notes and coins circling the payment QR, plus a receipt-style breakdown.</p>
-    </td>
-    <td width="33%" valign="top">
+    <td width="50%" valign="top">
       <img src="docs/feature-gettingin.jpg" alt="Getting in: a card with the address, route, parking and a masked door code">
       <p><b>Getting in</b><br>Address, route, parking and wifi. The door code unlocks only after a guest RSVPs.</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" valign="top">
+      <img src="docs/feature-chipin.jpg" alt="Chip in: a 3D payment card circled by banknotes and coins, next to a receipt">
+      <p><b>Chip in</b><br>A three.js scene of notes and coins circling the payment QR, next to a receipt-style breakdown.</p>
     </td>
   </tr>
 </table>
 
 ## Features
 
-| | |
+| Feature | What it does |
 |---|---|
 | **Birthday cards** | A cut-out lineup of the three birthday people. Pick one to open their card and leave a wish. |
 | **Party pass** | Going, Maybe or Can't make it, with a stamped ticket and Google Calendar or `.ics` export. |
