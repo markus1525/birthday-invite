@@ -520,7 +520,7 @@ paintHost();
   const io = new IntersectionObserver(async es => {
     if (!es.some(e => e.isIntersecting)) return;
     io.disconnect();
-    try { const m = await import("./cash.js?v=18"); await m.mountCash(host, canvas); }
+    try { const m = await import("./cash.js?v=19"); await m.mountCash(host, canvas); }
     catch (err) { console.error("Cash scene failed", err); host.classList.remove("is-3d"); }
   }, { rootMargin: "600px 0px" });
   io.observe(host);

@@ -68,7 +68,7 @@ function coinTexture() {
 
 export async function mountCash(host, canvas) {
   await Promise.all([document.fonts.load('300 40px "Inter Tight"'), document.fonts.load('400 40px "Instrument Serif"')]).catch(() => {});
-  const qr = await loadImg("img/qr-kyle-duitnow.png");
+  const qr = await loadImg("img/qr-kyle-duitnow.png?v=2");
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));

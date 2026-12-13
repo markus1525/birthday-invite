@@ -1,11 +1,11 @@
 /* Level 7 offline shell: the page, styles, fonts, photos and QR stay readable on weak venue signal.
    Live data (RSVPs, chat) always comes from Firebase; this worker only touches same-origin GET requests. */
-const CACHE = "l7-v24";
+const CACHE = "l7-v25";
 const SHELL = [
-  "./", "style.css?v=19", "app.js?v=18",
+  "./", "style.css?v=19", "app.js?v=19",
   "fonts/inter-tight.woff2", "fonts/inter-tight-italic.woff2", "fonts/instrument-serif.woff2",
   "img/p-kyle-1000.webp", "img/p-thuhtet-1000.webp", "img/p-seint-1000.webp",
-  "img/qr-kyle-duitnow.png", "img/qr-kyle-duitnow.svg",
+  "img/qr-kyle-duitnow.png?v=2", "img/qr-kyle-duitnow.svg?v=2",
   "favicon.svg?v=8", "icon-192.png?v=8", "manifest.webmanifest?v=12", "level7-birthday.ics"
 ];
 

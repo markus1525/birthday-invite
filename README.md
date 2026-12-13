@@ -11,6 +11,7 @@ RSVP, birthday cards, live chat and a 3D chip-in, all from one link.
 ![Firebase](https://img.shields.io/badge/Firebase-Realtime_DB_+_Hosting-FFCA28?logo=firebase&logoColor=black)
 ![three.js](https://img.shields.io/badge/three.js-r169-000000?logo=threedotjs&logoColor=white)
 ![No build step](https://img.shields.io/badge/build_step-none-lightgrey)
+![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 
 <br>
 
@@ -108,6 +109,10 @@ firebase emulators:start --only database
 > [!TIP]
 > On every deploy, bump the `?v=` numbers in `index.html` and the `CACHE` name in `sw.js`, or returning visitors keep the old files.
 
+## License
+
+The code is [MIT licensed](LICENSE) © 2026 Min Thu Kyaw Khaung. Photos of people and the venue are not covered: see [LICENSE](LICENSE) for details.
+
 ---
 
-<sub>The wifi details and payment QR in this repo are placeholders, and the door code lives only in the database. The real ones were shared with guests on the live site for the event.</sub>
+<sub>This site is now a showcase. The wifi details, door code and payment QR on the live site and in this repo are placeholders.</sub>
